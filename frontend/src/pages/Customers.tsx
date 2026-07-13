@@ -15,8 +15,8 @@ function Customers() {
 
   const [search, setSearch] =
     useState("");
-const [selectedCustomer, setSelectedCustomer] =
-  useState<Customer | null>(null);
+  const [selectedCustomer, setSelectedCustomer] =
+    useState<Customer | null>(null);
   useEffect(() => {
     const savedBills =
       localStorage.getItem("bills");
@@ -88,9 +88,9 @@ const [selectedCustomer, setSelectedCustomer] =
           search
         )
     );
-    const customerBills =
-  selectedCustomer
-    ? JSON.parse(
+  const customerBills =
+    selectedCustomer
+      ? JSON.parse(
         localStorage.getItem(
           "bills"
         ) || "[]"
@@ -99,13 +99,14 @@ const [selectedCustomer, setSelectedCustomer] =
           bill.customerPhone ===
           selectedCustomer.phone
       )
-    : [];
+      : [];
 
   return (
     <div className="space-y-6">
 
+
       <h1 className="text-3xl font-bold">
-        Customer Management
+        Customer Management System
       </h1>
 
       <div className="bg-white rounded-xl shadow p-6">
@@ -131,7 +132,7 @@ const [selectedCustomer, setSelectedCustomer] =
         </p>
 
         {filteredCustomers.length ===
-        0 ? (
+          0 ? (
           <p>
             No customers found.
           </p>
@@ -172,12 +173,12 @@ const [selectedCustomer, setSelectedCustomer] =
                   index
                 ) => (
                   <tr
-  key={index}
-  onClick={() =>
-    setSelectedCustomer(customer)
-  }
-  className="border-b hover:bg-gray-50 cursor-pointer"
->
+                    key={index}
+                    onClick={() =>
+                      setSelectedCustomer(customer)
+                    }
+                    className="border-b hover:bg-gray-50 cursor-pointer"
+                  >
                     <td className="p-3">
                       {
                         customer.name
@@ -218,142 +219,142 @@ const [selectedCustomer, setSelectedCustomer] =
         )}
 
       </div>
-{selectedCustomer && (
+      {selectedCustomer && (
 
-  <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
 
-    <div className="bg-white rounded-xl p-6 w-[700px] max-h-[80vh] overflow-y-auto">
+          <div className="bg-white rounded-xl p-6 w-[700px] max-h-[80vh] overflow-y-auto">
 
-      <div className="flex justify-between items-center mb-6">
+            <div className="flex justify-between items-center mb-6">
 
-        <h2 className="text-2xl font-bold">
-          Customer Details
-        </h2>
+              <h2 className="text-2xl font-bold">
+                Customer Details
+              </h2>
 
-        <button
-          onClick={() =>
-            setSelectedCustomer(
-              null
-            )
-          }
-          className="bg-red-600 text-white px-4 py-2 rounded"
-        >
-          Close
-        </button>
+              <button
+                onClick={() =>
+                  setSelectedCustomer(
+                    null
+                  )
+                }
+                className="bg-red-600 text-white px-4 py-2 rounded"
+              >
+                Close
+              </button>
 
-      </div>
+            </div>
 
-      <div className="space-y-2">
+            <div className="space-y-2">
 
-        <p>
-          <strong>Name:</strong>
-          {" "}
-          {
-            selectedCustomer.name
-          }
-        </p>
+              <p>
+                <strong>Name:</strong>
+                {" "}
+                {
+                  selectedCustomer.name
+                }
+              </p>
 
-        <p>
-          <strong>Phone:</strong>
-          {" "}
-          {
-            selectedCustomer.phone
-          }
-        </p>
+              <p>
+                <strong>Phone:</strong>
+                {" "}
+                {
+                  selectedCustomer.phone
+                }
+              </p>
 
-        <p>
-          <strong>Total Bills:</strong>
-          {" "}
-          {
-            selectedCustomer.totalBills
-          }
-        </p>
+              <p>
+                <strong>Total Bills:</strong>
+                {" "}
+                {
+                  selectedCustomer.totalBills
+                }
+              </p>
 
-        <p>
-          <strong>Total Purchase:</strong>
-          {" "}
-          ₹
-          {
-            selectedCustomer.totalAmount
-          }
-        </p>
+              <p>
+                <strong>Total Purchase:</strong>
+                {" "}
+                ₹
+                {
+                  selectedCustomer.totalAmount
+                }
+              </p>
 
-      </div>
+            </div>
 
-      <h3 className="text-xl font-bold mt-6 mb-4">
-        Purchase History
-      </h3>
+            <h3 className="text-xl font-bold mt-6 mb-4">
+              Purchase History
+            </h3>
 
-      {customerBills.length ===
-      0 ? (
-        <p>
-          No previous bills.
-        </p>
-      ) : (
-        <table className="w-full border">
+            {customerBills.length ===
+              0 ? (
+              <p>
+                No previous bills.
+              </p>
+            ) : (
+              <table className="w-full border">
 
-          <thead className="bg-blue-600 text-white">
+                <thead className="bg-blue-600 text-white">
 
-            <tr>
-              <th className="p-3">
-                Invoice
-              </th>
+                  <tr>
+                    <th className="p-3">
+                      Invoice
+                    </th>
 
-              <th className="p-3">
-                Date
-              </th>
+                    <th className="p-3">
+                      Date
+                    </th>
 
-              <th className="p-3">
-                Amount
-              </th>
-            </tr>
+                    <th className="p-3">
+                      Amount
+                    </th>
+                  </tr>
 
-          </thead>
+                </thead>
 
-          <tbody>
+                <tbody>
 
-            {customerBills.map(
-              (
-                bill: Bill
-              ) => (
-                <tr
-                  key={
-                    bill.id
-                  }
-                  className="border-b"
-                >
-                  <td className="p-3">
-                    {
-                      bill.invoiceNo
-                    }
-                  </td>
+                  {customerBills.map(
+                    (
+                      bill: Bill
+                    ) => (
+                      <tr
+                        key={
+                          bill.id
+                        }
+                        className="border-b"
+                      >
+                        <td className="p-3">
+                          {
+                            bill.invoiceNo
+                          }
+                        </td>
 
-                  <td className="p-3">
-                    {
-                      bill.date
-                    }
-                  </td>
+                        <td className="p-3">
+                          {
+                            bill.date
+                          }
+                        </td>
 
-                  <td className="p-3">
-                    ₹
-                    {
-                      bill.grandTotal
-                    }
-                  </td>
-                </tr>
-              )
+                        <td className="p-3">
+                          ₹
+                          {
+                            bill.grandTotal
+                          }
+                        </td>
+                      </tr>
+                    )
+                  )}
+
+                </tbody>
+
+              </table>
             )}
 
-          </tbody>
+          </div>
 
-        </table>
+        </div>
+
       )}
-
-    </div>
-
-  </div>
-
-)}
     </div>
   );
 }
