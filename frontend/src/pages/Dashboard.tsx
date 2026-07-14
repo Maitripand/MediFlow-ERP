@@ -5,6 +5,7 @@ import {
   FaBoxes,
   FaExclamationTriangle,
   FaCalendarTimes,
+  FaMoneyBillWave,
 } from "react-icons/fa";
 
 import {
@@ -36,14 +37,6 @@ ChartJS.register(
 
 function Dashboard() {
   const [medicines, setMedicines] = useState<Medicine[]>([]);
-
-  // useEffect(() => {
-  //   const savedMedicines = localStorage.getItem("medicines");
-
-  //   if (savedMedicines) {
-  //     setMedicines(JSON.parse(savedMedicines));
-  //   }
-  // }, []);
 
   useEffect(() => {
   const loadMedicines = () => {
@@ -116,15 +109,6 @@ const outOfStockMedicines =
     );
   }
 }, [criticalStockMedicines.length]);
-  // const lowStock = medicines.filter(
-  //   (medicine) => medicine.stock <= 10
-  // ).length;
-//   const LOW_STOCK_LIMIT = 10;
-
-// const lowStockMedicines = medicines.filter(
-//   medicine => medicine.quantity <= LOW_STOCK_LIMIT
-// );
-
   const expiryAlert = medicines.filter(
   (medicine) => {
     const today = new Date();
@@ -152,6 +136,61 @@ const lossMedicines =
     (m) =>
       m.sellingPrice <
       m.purchasePrice
+  );
+  const bills = JSON.parse(
+  localStorage.getItem("bills") || "[]"
+);
+
+
+const totalProfit =
+  bills.reduce(
+    (
+      total: number,
+      bill: any
+    ) => {
+
+      const billProfit =
+        bill.items.reduce(
+          (
+            sum: number,
+            item: any
+          ) => {
+
+            const medicine =
+              medicines.find(
+                (m: any) =>
+                  m.name ===
+                  item.medicineName
+              );
+
+            if (!medicine)
+              return sum;
+
+            const cost =
+              medicine.purchasePrice *
+              item.quantity;
+
+            const selling =
+              item.price *
+              item.quantity;
+
+            return (
+              sum +
+              (
+                selling -
+                cost
+              )
+            );
+          },
+          0
+        );
+
+      return (
+        total +
+        billProfit
+      );
+    },
+    0
   );
   const cards = [
     {
@@ -197,8 +236,12 @@ const lossMedicines =
     lossMedicines.length,
   icon:
     <FaExclamationTriangle />,
-}
-
+},
+{
+  title: "Profit / Loss",
+  value: `₹${totalProfit}`,
+  icon: <FaMoneyBillWave />,
+},
   ];
 
   const lineData = {
@@ -259,10 +302,18 @@ const lossMedicines =
               {card.title}
             </h2>
 
-            <p className="text-3xl font-bold mt-2">
-              {card.value}
-            </p>
-
+            <p
+  className={`text-3xl font-bold mt-2 ${
+    card.title ===
+    "Profit / Loss"
+      ? totalProfit >= 0
+        ? "text-green-600"
+        : "text-red-600"
+      : ""
+  }`}
+>
+  {card.value}
+</p>
           </div>
 
         ))}
