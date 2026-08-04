@@ -1,671 +1,1182 @@
-// import { useEffect, useMemo, useState } from "react";
-// import type { Medicine } from "../types/medicine";
-// import type { Bill } from "../types/bill";
-// interface CartItem {
-//   medicine: Medicine;
-//   quantity: number;
-//   total: number;
-// }
-// function Billing() {
-//   const [medicines, setMedicines] = useState<Medicine[]>([]);
-
-//   const [customerName, setCustomerName] = useState("");
-//   const [customerPhone, setCustomerPhone] = useState("");
-
-//   const [selectedMedicine, setSelectedMedicine] = useState("");
-//   const [quantity, setQuantity] = useState(1);
-// const [bills, setBills] = useState<Bill[]>([]);
-// const [cart, setCart] = useState<CartItem[]>([]);
-//   useEffect(() => {
-//   const savedMedicines = localStorage.getItem("medicines");
-
-//   if (savedMedicines) {
-//     setMedicines(JSON.parse(savedMedicines));
-//   }
-
-//   const savedBills = localStorage.getItem("bills");
-
-//   if (savedBills) {
-//     setBills(JSON.parse(savedBills));
-//   }
-// }, []);
-
-//   const medicine = medicines.find(
-//     (m) => m.id === Number(selectedMedicine)
-//   );
-  
-//   const grandTotal = useMemo(() => {
-//   return cart.reduce(
-//     (sum, item) => sum + item.total,
-//     0
-//   );
-// }, [cart]);
-//     // if (!medicine) return 0;
-
-//   //   return medicine.sellingPrice * quantity;
-//   // }, [medicine, quantity]);
-//   const handleAddToBill = () => {
-//   if (!medicine) {
-//     alert("Please select a medicine.");
-//     return;
-//   }
-
-//   if (quantity <= 0) {
-//     alert("Invalid quantity.");
-//     return;
-//   }
-
-//   if (quantity > medicine.stock) {
-//     alert("Insufficient stock.");
-//     return;
-//   }
-
-//   const item: CartItem = {
-//     medicine,
-//     quantity,
-//     total: medicine.sellingPrice * quantity,
-//   };
-
-//   setCart((prev) => [...prev, item]);
-
-//   setSelectedMedicine("");
-//   setQuantity(1);
-// };
-
-//   const handleGenerateBill = () => {
-//   if (!medicine) {
-//     alert("Please select a medicine.");
-//     return;
-//   }
-
-//   if (!customerName.trim()) {
-//     alert("Please enter customer name.");
-//     return;
-//   }
-
-//   if (!customerPhone.trim()) {
-//     alert("Please enter phone number.");
-//     return;
-//   }
-
-//   if (quantity <= 0) {
-//     alert("Invalid quantity.");
-//     return;
-//   }
-
-//   if (quantity > medicine.stock) {
-//     alert("Insufficient stock.");
-//     return;
-//   }
-
-//   const newBill: Bill = {
-//     id: Date.now(),
-//     invoiceNo: `INV-${Date.now()}`,
-//     customerName,
-//     customerPhone,
-//     items: [
-//       {
-//         medicineId: medicine.id,
-//         medicineName: medicine.name,
-//         quantity,
-//         price: medicine.sellingPrice,
-//         total,
-//       },
-//     ],
-//     grandTotal: total,
-//     date: new Date().toLocaleString(),
-//   };
-
-//   const updatedBills = [...bills, newBill];
-// const updatedMedicines = medicines.map((m) =>
-//   m.id === medicine.id
-//     ? {
-//         ...m,
-//         stock: m.stock - quantity,
-//       }
-//     : m
-// );
-
-// setMedicines(updatedMedicines);
-
-// localStorage.setItem(
-//   "medicines",
-//   JSON.stringify(updatedMedicines)
-// );
-//   setBills(updatedBills);
-
-//   localStorage.setItem(
-//     "bills",
-//     JSON.stringify(updatedBills)
-//   );
-// setCustomerName("");
-// setCustomerPhone("");
-// setSelectedMedicine("");
-// setQuantity(1);
-//   alert("Bill generated successfully.");
-// };
-//   return (
-//     <div className="space-y-6">
-//       <h1 className="text-3xl font-bold">
-//         Billing Management
-//       </h1>
-
-//       <div className="bg-white rounded-xl shadow p-6">
-
-//         <div className="grid grid-cols-2 gap-6">
-
-//           <div>
-//             <label className="block mb-2 font-medium">
-//               Customer Name
-//             </label>
-
-//             <input
-//               type="text"
-//               value={customerName}
-//               onChange={(e) =>
-//                 setCustomerName(e.target.value)
-//               }
-//               className="w-full border rounded-lg p-3"
-//             />
-//           </div>
-
-//           <div>
-//             <label className="block mb-2 font-medium">
-//               Phone Number
-//             </label>
-
-//             <input
-//               type="text"
-//               value={customerPhone}
-//               onChange={(e) =>
-//                 setCustomerPhone(e.target.value)
-//               }
-//               className="w-full border rounded-lg p-3"
-//             />
-//           </div>
-
-//           <div>
-//             <label className="block mb-2 font-medium">
-//               Medicine
-//             </label>
-
-//             <select
-//               value={selectedMedicine}
-//               onChange={(e) =>
-//                 setSelectedMedicine(e.target.value)
-//               }
-//               className="w-full border rounded-lg p-3"
-//             >
-//               <option value="">
-//                 Select Medicine
-//               </option>
-
-//               {medicines.map((medicine) => (
-//                 <option
-//                   key={medicine.id}
-//                   value={medicine.id}
-//                 >
-//                   {medicine.name}
-//                 </option>
-//               ))}
-//             </select>
-//           </div>
-
-//           <div>
-//             <label className="block mb-2 font-medium">
-//               Quantity
-//             </label>
-
-//             <input
-//               type="number"
-//               min={1}
-//               value={quantity}
-//               onChange={(e) =>
-//                 setQuantity(Number(e.target.value))
-//               }
-//               className="w-full border rounded-lg p-3"
-//             />
-//           </div>
-
-//         </div>
-
-//         <div className="mt-8 border-t pt-6">
-
-//           <h2 className="text-xl font-semibold mb-4">
-//             Bill Summary
-//           </h2>
-
-//           {medicine ? (
-//             <div className="space-y-2">
-
-//               <p>
-//                 <strong>Medicine:</strong> {medicine.name}
-//               </p>
-
-//               <p>
-//                 <strong>Price:</strong> ₹{medicine.sellingPrice}
-//               </p>
-
-//               <p>
-//                 <strong>Quantity:</strong> {quantity}
-//               </p>
-
-//               <p className="text-2xl font-bold text-blue-600">
-//                 Total : ₹{total}
-//               </p>
-
-//             </div>
-//           ) : (
-//             <p className="text-gray-500">
-//               Select a medicine to generate the bill.
-//             </p>
-//           )}
-
-//         </div>
-
-//         <div className="mt-8">
-
-//           <button
-//   onClick={handleGenerateBill}
-//   className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
-// >
-//             Generate Bill
-//           </button>
-
-//         </div>
-
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default Billing;
 import { useEffect, useState } from "react";
 import type { Medicine } from "../types/medicine";
 import type { Bill, BillItem } from "../types/bill";
 import { generateInvoice } from "../utils/generateInvoice";
+import toast from "react-hot-toast";
+import BillAPI from "../api/billApi";
+import API from "../api/medicineApi";
+import CustomerAPI from "../api/customerApi";
+
+
 interface CartItem {
   medicine: Medicine;
   quantity: number;
+  sellingPrice: number;
 }
+
+
+interface Customer {
+  id:number;
+  name:string;
+  phone:string;
+}
+
 
 function Billing() {
-  const [medicines, setMedicines] = useState<Medicine[]>([]);
-  const [bills, setBills] = useState<Bill[]>([]);
-  const [cart, setCart] = useState<CartItem[]>([]);
 
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
 
-  const [selectedMedicine, setSelectedMedicine] = useState("");
-  const [quantity, setQuantity] = useState(1);
+const [medicines,setMedicines] =
+useState<Medicine[]>([]);
 
-  useEffect(() => {
-    const savedMedicines = localStorage.getItem("medicines");
 
-    if (savedMedicines) {
-      setMedicines(JSON.parse(savedMedicines));
-    }
+const [,setBills] =
+useState<Bill[]>([]);
 
-    const savedBills = localStorage.getItem("bills");
 
-    if (savedBills) {
-      setBills(JSON.parse(savedBills));
-    }
-  }, []);
+const [cart,setCart] =
+useState<CartItem[]>([]);
 
-  const selectedMedicineData = medicines.find(
-    (medicine) =>
-      medicine.id === Number(selectedMedicine)
-  );
 
-  const grandTotal = cart.reduce(
-    (sum, item) =>
-      sum +
-      item.medicine.sellingPrice *
-        item.quantity,
-    0
-  );
 
-  const handleAddToBill = () => {
-    if (!selectedMedicineData) {
-      alert("Please select medicine");
-      return;
-    }
+const [customerName,setCustomerName] =
+useState("");
 
-    if (quantity <= 0) {
-      alert("Invalid quantity");
-      return;
-    }
-    const today = new Date();
-const expiryDate = new Date(
-  selectedMedicineData.expiry
+
+const [customerPhone,setCustomerPhone] =
+useState("");
+
+
+
+const [customers,setCustomers] =
+useState<Customer[]>([]);
+
+
+
+const [selectedMedicine,setSelectedMedicine] =
+useState("");
+
+
+
+const [quantity,setQuantity] =
+useState(1);
+
+
+
+const [discount,setDiscount] =
+useState(0);
+
+
+
+const [gst,setGst] =
+useState(0);
+
+
+
+const [paymentMethod,setPaymentMethod] =
+useState("Cash");
+
+
+
+const fetchMedicines = async()=>{
+
+try{
+
+const response =
+await API.get("/medicines");
+
+
+if(response.data.success){
+
+setMedicines(
+response.data.data
 );
 
-if (expiryDate < today) {
-  alert(
-    "This medicine is expired and cannot be sold."
-  );
-  return;
 }
 
-    if (
-      quantity >
-      selectedMedicineData.stock
-    ) {
-      alert("Insufficient stock");
-      return;
-    }
 
-    const existing = cart.find(
-      (item) =>
-        item.medicine.id ===
-        selectedMedicineData.id
-    );
+}
+catch(error){
 
-    if (existing) {
-      setCart(
-        cart.map((item) =>
-          item.medicine.id ===
-          selectedMedicineData.id
-            ? {
-                ...item,
-                quantity:
-                  item.quantity + quantity,
-              }
-            : item
-        )
-      );
-    } else {
-      setCart([
-        ...cart,
-        {
-          medicine: selectedMedicineData,
-          quantity,
-        },
-      ]);
-    }
+console.log(error);
 
-    setSelectedMedicine("");
-    setQuantity(1);
-  };
-    const handleRemoveItem = (medicineId: number) => {
-    setCart(
-      cart.filter(
-        (item) => item.medicine.id !== medicineId
-      )
-    );
-  };
+toast.error(
+"Failed to load medicines"
+);
 
-  const handleGenerateBill = () => {
-    if (!customerName.trim()) {
-      alert("Please enter customer name");
-      return;
-    }
+}
 
-    if (!customerPhone.trim()) {
-      alert("Please enter customer phone");
-      return;
-    }
+};
 
-    if (cart.length === 0) {
-      alert("Please add at least one medicine");
-      return;
-    }
 
-    const billItems: BillItem[] = cart.map((item) => ({
-      medicineId: item.medicine.id,
-      medicineName: item.medicine.name,
-      quantity: item.quantity,
-      price: item.medicine.sellingPrice,
-      total:
-        item.medicine.sellingPrice *
-        item.quantity,
-    }));
 
-    const newBill: Bill = {
-      id: Date.now(),
-      invoiceNo: `INV-${Date.now()}`,
-      customerName,
-      customerPhone,
-      items: billItems,
-      grandTotal,
-      date: new Date().toLocaleString(),
-    };
-    
-// const existingBills =
-//   JSON.parse(localStorage.getItem("bills") || "[]");
+const fetchBills = async()=>{
 
-// existingBills.push(newBill);
+try{
 
-// localStorage.setItem(
-//   "bills",
-//   JSON.stringify(existingBills)
-// );
-    const updatedBills = [...bills, newBill];
 
-    setBills(updatedBills);
+const response =
+await BillAPI.get("/bills");
 
-    localStorage.setItem(
-      "bills",
-      JSON.stringify(updatedBills)
-    );
+
+if(response.data.success){
+
+setBills(
+response.data.data
+);
+
+}
+
+
+}
+catch(error){
+
+console.log(error);
+
+toast.error(
+"Failed to load bills"
+);
+
+}
+
+};
+
+
+
+
+const fetchCustomers = async()=>{
+
+
+try{
+
+
+const response =
+await CustomerAPI.get("/customers");
+
+
+if(response.data.success){
+
+
+setCustomers(
+response.data.data
+);
+
+
+}
+
+
+}
+catch(error){
+
+console.log(error);
+
+}
+
+
+};
+
+
+
+
+
+useEffect(()=>{
+
+
+fetchMedicines();
+
+fetchBills();
+
+fetchCustomers();
+
+
+},[]);
+const selectedMedicineData = medicines.find(
+  (medicine) =>
+    medicine.id === Number(selectedMedicine)
+);
+
+
+
+const subtotal =
+cart.reduce(
+(sum,item)=>
+sum +
+item.sellingPrice *
+item.quantity,
+0
+);
+
+
+
+const discountAmount =
+(subtotal * discount) / 100;
+
+
+
+const afterDiscount =
+subtotal - discountAmount;
+
+
+
+const gstAmount =
+(afterDiscount * gst) / 100;
+
+
+
+const grandTotal =
+afterDiscount + gstAmount;
+
+
+
+
+
+const handleAddToBill = ()=>{
+
+
+if(!selectedMedicineData){
+
+toast.error(
+"Please Select Medicine"
+);
+
+return;
+
+}
+
+
+
+if(quantity <= 0){
+
+toast.error(
+"Invalid Quantity"
+);
+
+return;
+
+}
+
+
+
+const expiryDate =
+new Date(
+selectedMedicineData.expiry
+);
+
+
+if(expiryDate < new Date()){
+
+toast.error(
+"This medicine is expired"
+);
+
+return;
+
+}
+
+
+
+
+if(quantity > selectedMedicineData.stock){
+
+toast.error(
+"Insufficient stock"
+);
+
+return;
+
+}
+
+
+
+
+const existing =
+cart.find(
+(item)=>
+item.medicine.id ===
+selectedMedicineData.id
+);
+
+
+
+if(existing){
+
+
+setCart(
+
+cart.map((item)=>
+
+item.medicine.id === selectedMedicineData.id
+
+?
+
+{
+...item,
+quantity:
+item.quantity + quantity
+}
+
+:
+
+item
+
+)
+
+);
+
+
+}
+else{
+
+
+setCart([
+
+...cart,
+
+{
+
+medicine:selectedMedicineData,
+
+quantity,
+
+sellingPrice:
+selectedMedicineData.sellingPrice
+
+}
+
+]);
+
+
+}
+
+
+
+setSelectedMedicine("");
+
+setQuantity(1);
+
+
+};
+
+
+
+
+
+const handleRemoveItem =
+(medicineId:number)=>{
+
+
+setCart(
+
+cart.filter(
+(item)=>
+item.medicine.id !== medicineId
+)
+
+);
+
+
+};
+
+
+
+
+
+
+
+const handleGenerateBill = async()=>{
+
+
+if(!customerName.trim()){
+
+toast.error(
+"Please enter customer name"
+);
+
+return;
+
+}
+
+
+
+if(!customerPhone.trim()){
+
+toast.error(
+"Please enter customer phone"
+);
+
+return;
+
+}
+
+
+
+if(cart.length===0){
+
+toast.error(
+"Please add medicine"
+);
+
+return;
+
+}
+
+
+
+
+const billItems:BillItem[] =
+
+cart.map((item)=>(
+
+{
+
+medicineId:item.medicine.id,
+
+medicineName:item.medicine.name,
+
+quantity:item.quantity,
+
+price:Number(item.sellingPrice),
+
+total:
+Number(item.sellingPrice) *
+item.quantity
+
+}
+
+));
+
+
+
+
+
+const invoiceNo =
+`INV-${Date.now()}`;
+
+
+
+
+
+const newBill:Bill = {
+
+
+id:Date.now(),
+
+invoiceNo,
+
+customerName,
+
+customerPhone,
+
+items:billItems,
+
+total:grandTotal,
+
+billDate:
+new Date().toISOString(),
+
+discount,
+
+gst,
+
+paymentMethod
+
+};
+
+
+
+
+
+try{
+
+
+const existingCustomer =
+
+customers.find(
+
+(customer)=>
+
+customer.phone === customerPhone
+
+);
+
+
+
+
+
+if(!existingCustomer){
+
+
+await CustomerAPI.post(
+
+"/customers",
+
+{
+
+name:customerName,
+
+phone:customerPhone
+
+}
+
+);
+
+
+await fetchCustomers();
+
+
+}
+
+
+
+
+
+
+
+await BillAPI.post(
+
+"/bills",
+
+{
+
+
+invoiceNo,
+
+customerName,
+
+customerPhone,
+
+total:grandTotal,
+
+discount,
+
+gst,
+
+paymentMethod,
+
+items:billItems
+
+
+}
+
+);
+
+
+
+
+await fetchBills();
+
+await fetchMedicines();
+
+
+
+toast.success(
+"Bill saved successfully"
+);
+
+
+
+
+
+}
+
+catch(error){
+
+
+console.log(error);
+
+
+toast.error(
+"Database saving failed"
+);
+
+
+return;
+
+
+}
+
+
+
+
 generateInvoice(newBill);
-    const updatedMedicines = medicines.map(
-      (medicine) => {
-        const soldItem = cart.find(
-          (item) =>
-            item.medicine.id === medicine.id
-        );
 
-        if (!soldItem) return medicine;
 
-        return {
-          ...medicine,
-          stock:
-            medicine.stock - soldItem.quantity,
-        };
-      }
-    );
 
-    setMedicines(updatedMedicines);
+setCustomerName("");
 
-    localStorage.setItem(
-      "medicines",
-      JSON.stringify(updatedMedicines)
-    );
+setCustomerPhone("");
 
-    setCustomerName("");
-    setCustomerPhone("");
-    setSelectedMedicine("");
-    setQuantity(1);
-    setCart([]);
+setSelectedMedicine("");
 
-    alert("Bill generated successfully.");
-  };
+setQuantity(1);
 
-  return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">
-        Billing Management
-      </h1>
+setCart([]);
 
-      <div className="bg-white rounded-xl shadow p-6">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-          <div>
-            <label className="block mb-2 font-medium">
-              Customer Name
-            </label>
+};
+return (
+<div className="space-y-6">
 
-            <input
-              type="text"
-              value={customerName}
-              onChange={(e) =>
-                setCustomerName(e.target.value)
-              }
-              className="w-full border rounded-lg p-3"
-            />
-          </div>
 
-          <div>
-            <label className="block mb-2 font-medium">
-              Phone Number
-            </label>
+<h1 className="text-3xl font-bold">
+Billing Management
+</h1>
 
-            <input
-              type="text"
-              value={customerPhone}
-              onChange={(e) =>
-                setCustomerPhone(e.target.value)
-              }
-              className="w-full border rounded-lg p-3"
-            />
-          </div>
 
-          <div>
-            <label className="block mb-2 font-medium">
-              Medicine
-            </label>
 
-            <select
-              value={selectedMedicine}
-              onChange={(e) =>
-                setSelectedMedicine(e.target.value)
-              }
-              className="w-full border rounded-lg p-3"
-            >
-              <option value="">
-                Select Medicine
-              </option>
+<div className="bg-white dark:bg-gray-800 rounded-xl shadow p-6">
 
-              {medicines.map((medicine) => (
-               <option
-  key={medicine.id}
-  value={medicine.id}
-  disabled={
-    medicine.stock === 0 ||
-    new Date(medicine.expiry) < new Date()
-  }
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+
+<div>
+
+<label className="block mb-2 font-medium">
+Customer Name
+</label>
+
+
+<input
+
+type="text"
+
+placeholder="Enter Customer Name"
+
+value={customerName}
+
+onChange={(e)=>
+setCustomerName(e.target.value)
+}
+
+className="w-full border rounded-lg p-3"
+
+/>
+
+</div>
+
+
+
+
+
+<div>
+
+<label className="block mb-2 font-medium">
+Phone Number
+</label>
+
+
+<input
+
+type="text"
+
+placeholder="Enter Phone Number"
+
+value={customerPhone}
+
+onChange={(e)=>
+setCustomerPhone(e.target.value)
+}
+
+className="w-full border rounded-lg p-3"
+
+/>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<label className="block mb-2 font-medium">
+Payment Method
+</label>
+
+
+<select
+
+value={paymentMethod}
+
+onChange={(e)=>
+setPaymentMethod(e.target.value)
+}
+
+className="w-full border rounded-lg p-3"
+
 >
-  {medicine.name}
-  {medicine.stock === 0
-    ? " (Out of Stock)"
-    : new Date(medicine.expiry) < new Date()
-    ? " (Expired)"
-    : ` (${medicine.stock} left)`}
+
+
+<option value="Cash">
+Cash
 </option>
-              ))}
-            </select>
-          </div>
 
-          <div>
-            <label className="block mb-2 font-medium">
-              Quantity
-            </label>
 
-            <input
-              type="number"
-              min={1}
-              value={quantity}
-              onChange={(e) =>
-                setQuantity(Number(e.target.value))
-              }
-              className="w-full border rounded-lg p-3"
-            />
-          </div>
+<option value="UPI">
+UPI
+</option>
 
-          <div className="md:col-span-2">
-            <button
-              onClick={handleAddToBill}
-              className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg"
-            >
-              Add To Bill
-            </button>
-          </div>
 
-        </div>
-                <div className="mt-8 border-t pt-6">
-          <h2 className="text-xl font-bold mb-4">
-            Bill Items
-          </h2>
+<option value="Card">
+Card
+</option>
 
-          {cart.length === 0 ? (
-            <p className="text-gray-500">
-              No medicines added.
-            </p>
-          ) : (
-            <table className="w-full border border-gray-300">
-              <thead className="bg-blue-600 text-white">
-                <tr>
-                  <th className="p-3">Medicine</th>
-                  <th className="p-3">Quantity</th>
-                  <th className="p-3">Price</th>
-                  <th className="p-3">Total</th>
-                  <th className="p-3">Action</th>
-                </tr>
-              </thead>
 
-              <tbody>
-                {cart.map((item) => (
-                  <tr
-                    key={item.medicine.id}
-                    className="border-b"
-                  >
-                    <td className="p-3">
-                      {item.medicine.name}
-                    </td>
+</select>
 
-                    <td className="p-3">
-                      {item.quantity}
-                    </td>
 
-                    <td className="p-3">
-                      ₹{item.medicine.sellingPrice}
-                    </td>
+</div>
 
-                    <td className="p-3">
-                      ₹
-                      {item.medicine.sellingPrice *
-                        item.quantity}
-                    </td>
 
-                    <td className="p-3">
-                      <button
-                        onClick={() =>
-                          handleRemoveItem(
-                            item.medicine.id
-                          )
-                        }
-                        className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded"
-                      >
-                        Remove
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
 
-          <div className="mt-6 flex justify-between items-center">
-            <h2 className="text-2xl font-bold text-blue-600">
-              Grand Total : ₹{grandTotal}
-            </h2>
 
-            <button
-              onClick={handleGenerateBill}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg"
-            >
-              Generate Bill
-            </button>
-          </div>
-        </div>
 
-      </div>
-    </div>
-  );
+
+<div>
+
+<label className="block mb-2 font-medium">
+Medicine
+</label>
+
+
+
+<select
+
+value={selectedMedicine}
+
+onChange={(e)=>
+setSelectedMedicine(e.target.value)
+}
+
+className="w-full border rounded-lg p-3"
+
+>
+
+
+<option value="">
+Select Medicine
+</option>
+
+
+{
+
+medicines.map((medicine)=>(
+
+
+<option
+
+key={medicine.id}
+
+value={medicine.id}
+
+disabled={
+medicine.stock===0 ||
+new Date(medicine.expiry)<new Date()
+}
+
+>
+
+
+{medicine.name}
+
+{
+medicine.stock===0
+?
+" (Out of Stock)"
+:
+` (${medicine.stock} left)`
+}
+
+
+</option>
+
+
+))
+
+
+}
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+<label className="block mb-2 font-medium">
+Quantity
+</label>
+
+
+<input
+
+type="number"
+
+min={1}
+
+value={quantity}
+
+onChange={(e)=>
+setQuantity(
+Number(e.target.value)
+)
+}
+
+className="w-full border rounded-lg p-3"
+
+/>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+<label className="block mb-2 font-medium">
+Selling Price
+</label>
+
+
+<input
+
+type="number"
+
+value={
+selectedMedicineData?.sellingPrice || ""
+}
+
+readOnly
+
+className="w-full border rounded-lg p-3 bg-gray-100"
+
+/>
+
+
+</div>
+
+
+
+
+
+<div className="md:col-span-2">
+
+
+<button
+
+onClick={handleAddToBill}
+
+className="bg-green-600 text-white px-6 py-3 rounded-lg"
+
+>
+
+Add To Bill
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div className="mt-8 border-t pt-6">
+
+
+<h2 className="text-xl font-bold mb-4">
+Bill Items
+</h2>
+
+
+
+
+{
+cart.length===0
+
+?
+
+<p>
+No medicines added
+</p>
+
+:
+
+<table className="w-full border">
+
+
+<thead className="bg-blue-700 text-white">
+
+
+<tr>
+
+<th className="p-3">
+Medicine
+</th>
+
+<th className="p-3">
+Quantity
+</th>
+
+<th className="p-3">
+Price
+</th>
+
+<th className="p-3">
+Total
+</th>
+
+<th className="p-3">
+Action
+</th>
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody>
+
+
+{
+
+cart.map((item)=>(
+
+
+<tr key={item.medicine.id}>
+
+
+<td className="p-3 text-center">
+
+{item.medicine.name}
+
+</td>
+
+
+<td className="p-3 text-center">
+
+{item.quantity}
+
+</td>
+
+
+
+<td className="p-3 text-center">
+
+₹{item.sellingPrice}
+
+</td>
+
+
+
+
+<td className="p-3 text-center">
+
+₹
+{item.sellingPrice * item.quantity}
+
+</td>
+
+
+
+
+<td className="p-3 text-center">
+
+
+<button
+
+onClick={()=>
+handleRemoveItem(
+item.medicine.id
+)
+}
+
+className="bg-red-600 text-white px-4 py-2 rounded-lg"
+
+>
+
+Remove
+
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+))
+
+
+}
+
+
+
+</tbody>
+
+
+</table>
+
+
+}
+
+
+
+
+
+
+<div className="mt-6 space-y-3">
+
+
+<div>
+
+<label>
+Discount (%)
+</label>
+
+
+<input
+
+type="number"
+
+value={discount}
+
+onChange={(e)=>
+setDiscount(
+Number(e.target.value)
+)
+}
+
+className="border p-2 rounded ml-3 w-24"
+
+/>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<label>
+GST (%)
+</label>
+
+
+<input
+
+type="number"
+
+value={gst}
+
+onChange={(e)=>
+setGst(
+Number(e.target.value)
+)
+}
+
+className="border p-2 rounded ml-3 w-24"
+
+/>
+
+
+</div>
+
+
+
+
+
+
+<h2 className="text-xl font-bold">
+
+Subtotal :
+₹{subtotal.toFixed(2)}
+
+</h2>
+
+
+
+<h2 className="text-xl font-bold text-red-600">
+
+Discount :
+₹{discountAmount.toFixed(2)}
+
+</h2>
+
+
+
+
+<h2 className="text-xl font-bold text-green-600">
+
+GST :
+₹{gstAmount.toFixed(2)}
+
+</h2>
+
+
+
+
+<h2 className="text-2xl font-bold text-blue-600">
+
+Grand Total :
+₹{grandTotal.toFixed(2)}
+
+</h2>
+
+
+
+
+<button
+
+onClick={handleGenerateBill}
+
+className="bg-blue-600 text-white px-8 py-3 rounded-lg mt-4"
+
+>
+
+Generate Bill
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+);
+
+
 }
 
 export default Billing;

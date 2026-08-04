@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { MedicineFormData } from "../../types/medicine";
-
+import toast from "react-hot-toast";
 interface MedicineFormProps {
   onSave: (medicine: MedicineFormData) => void;
   onClose: () => void;
@@ -96,11 +96,8 @@ function MedicineForm({
     e.preventDefault();
 
     if (formData.sellingPrice < formData.purchasePrice) {
-
-      alert(
-        "Selling price cannot be less than Purchase Price."
-      );
-
+toast.error("Selling price cannot be less than Purchase Price.");
+      
       return;
     }
 
@@ -175,7 +172,7 @@ function MedicineForm({
 
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center p-5 z-50">
 
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-8">
+      <div className="bg-white dark:bg-gray-800 dark:bg-gray-800  rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-8">
 
         <div className="border-b pb-5 mb-8">
 
@@ -185,7 +182,7 @@ function MedicineForm({
 
           </h2>
 
-          <p className="text-gray-500 mt-2">
+          <p className="text-gray-500 dark:text-gray-300 dark:text-gray-300 mt-2">
 
             Fill all medicine information carefully.
 
@@ -329,7 +326,7 @@ function MedicineForm({
               required
             />
 
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-300 dark:text-gray-300 mt-1">
               Price paid to supplier.
             </p>
           </div>
@@ -355,7 +352,7 @@ function MedicineForm({
               required
             />
 
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-300 dark:text-gray-300 mt-1">
               Price charged to customer.
             </p>
           </div>
@@ -381,7 +378,7 @@ function MedicineForm({
               required
             />
 
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-300 dark:text-gray-300 mt-1">
               Available quantity in stock.
             </p>
           </div>
@@ -402,7 +399,7 @@ function MedicineForm({
               required
             />
 
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-300 dark:text-gray-300 mt-1">
               Select medicine expiry date.
             </p>
           </div>
@@ -417,8 +414,8 @@ function MedicineForm({
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-gray-500 text-sm">
+                <div className="bg-white dark:bg-gray-800 dark:bg-gray-800  rounded-lg shadow p-4">
+                  <p className="text-gray-500 dark:text-gray-300 dark:text-gray-300 text-sm">
                     Purchase Price
                   </p>
 
@@ -427,8 +424,8 @@ function MedicineForm({
                   </h2>
                 </div>
 
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-gray-500 text-sm">
+                <div className="bg-white dark:bg-gray-800 dark:bg-gray-800  rounded-lg shadow p-4">
+                  <p className="text-gray-500 dark:text-gray-300 dark:text-gray-300 text-sm">
                     Selling Price
                   </p>
 
@@ -437,8 +434,8 @@ function MedicineForm({
                   </h2>
                 </div>
 
-                <div className="bg-white rounded-lg shadow p-4">
-                  <p className="text-gray-500 text-sm">
+                <div className="bg-white dark:bg-gray-800 dark:bg-gray-800  rounded-lg shadow p-4">
+                  <p className="text-gray-500 dark:text-gray-300 dark:text-gray-300 text-sm">
                     Profit / Unit
                   </p>
 
@@ -465,7 +462,7 @@ function MedicineForm({
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-3 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition font-medium"
+              className="px-6 py-3 rounded-lg border border-gray-300 bg-white dark:bg-gray-800 dark:bg-gray-800  text-gray-700 hover:bg-gray-100 transition font-medium"
             >
               Cancel
             </button>

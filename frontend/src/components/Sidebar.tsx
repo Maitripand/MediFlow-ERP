@@ -40,7 +40,7 @@ function Sidebar(){
 {
   name: "Bill History",
   path: "/bill-history",
-//   icon: <FaHistory />,
+
 }
     ];
 
@@ -56,7 +56,8 @@ function Sidebar(){
 
 
 
-            <div className="flex flex-col gap-3">
+            
+        <div className="flex flex-col gap-2">
 
 
                 {

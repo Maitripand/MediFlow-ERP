@@ -1,5 +1,6 @@
 export interface Medicine {
   id: number;
+  
   name: string;
   category: string;
   company: string;

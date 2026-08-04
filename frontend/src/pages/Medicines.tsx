@@ -221,7 +221,7 @@ function Medicines() {
 
             {/* Form */}
 
-            <div className="bg-white p-6 rounded-lg shadow mb-6">
+            <div className="bg-white dark:bg-gray-800   p-6 rounded-lg shadow mb-6">
 
 
                 <h2 className="text-xl font-semibold mb-4">
@@ -325,7 +325,7 @@ function Medicines() {
             {/* Table */}
 
 
-            <div className="bg-white rounded shadow overflow-hidden">
+            <div className="bg-white dark:bg-gray-800   rounded shadow overflow-hidden">
 
 
             <table className="w-full">
@@ -365,33 +365,41 @@ function Medicines() {
                     >
 
 
-                        <td className="p-3">
+                        <td className="p-4 text-center">
                             {medicine.name}
                         </td>
 
 
-                        <td>
+                        <td className="p-4 text-center">
                             {medicine.category}
                         </td>
 
 
-                        <td>
+                        <td className="p-4 text-center">
                             ₹{medicine.price}
                         </td>
 
 
-                        <td>
+                       <td className="p-4 text-center">
                             {medicine.quantity}
                         </td>
 
 
-                        <td>
-                            {medicine.expiry}
-                        </td>
+                        <td className="p-3 text-center">
+
+  {new Date(medicine.expiry) < new Date() ? (
+    <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+      Expired
+    </span>
+  ) : (
+    medicine.expiry
+  )}
+
+</td>
 
 
 
-                        <td>
+                        <td className="p-4 text-center">
 
 
                             <button
@@ -412,7 +420,17 @@ function Medicines() {
 
                             onClick={()=>deleteMedicine(medicine.id)}
 
-                            className="bg-red-600 text-white px-3 py-1 rounded"
+                            className="
+bg-red-600
+hover:bg-red-700
+text-white
+px-4
+py-2
+rounded-lg
+shadow
+transition
+duration-300
+"
 
                             >
 

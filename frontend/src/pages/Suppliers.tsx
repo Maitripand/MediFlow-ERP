@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Supplier } from "../types/supplier";
-
+import toast from "react-hot-toast";
+import SupplierAPI from "../api/supplierApi";
 function Suppliers() {
   const [suppliers, setSuppliers] =
     useState<Supplier[]>([]);
@@ -12,19 +13,24 @@ const [address, setAddress] = useState("");
 const [editingId, setEditingId] =
   useState<number | null>(null);
 
-  useEffect(() => {
-    const savedSuppliers =
-      localStorage.getItem("suppliers");
+const fetchSuppliers = async () => {
+  try {
+    const res = await SupplierAPI.get("/suppliers");
 
-    if (savedSuppliers) {
-      setSuppliers(
-        JSON.parse(savedSuppliers)
-      );
+    if (res.data.success) {
+      setSuppliers(res.data.data);
     }
-  }, []);
+  } catch (error) {
+    console.error("Failed to fetch suppliers", error);
+  }
+};
+  
+  useEffect(() => {
+  fetchSuppliers();
+}, []);
   const handleAddSupplier = () => {
   if (!name || !company || !phone) {
-    alert("Please fill required fields");
+    toast.error("Please fill required fields");
     return;
   }
 
@@ -110,7 +116,7 @@ const handleDeleteSupplier = (
         Supplier Management
       </h1>
 
-      <div className="bg-white rounded-xl shadow p-6">
+      <div className="bg-white dark:bg-gray-800  rounded-xl shadow p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
 
   <input
@@ -227,7 +233,17 @@ const handleDeleteSupplier = (
         supplier.id
       )
     }
-    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+    className="
+bg-red-600
+hover:bg-red-700
+text-white
+px-4
+py-2
+rounded-lg
+shadow
+transition
+duration-300
+"
   >
     Delete
   </button>

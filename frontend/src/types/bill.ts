@@ -6,12 +6,28 @@ export interface BillItem {
   total: number;
 }
 
+
 export interface Bill {
   id: number;
   invoiceNo: string;
+
+  customerId?: number;
+
   customerName: string;
   customerPhone: string;
+
   items: BillItem[];
-  grandTotal: number;
-  date: string;
+
+  subtotal?: number;
+
+  discount?: number;
+  discountAmount?: number;
+
+  gst?: number;
+  gstAmount?: number;
+
+  paymentMethod?: string;
+
+  total: number;        // MySQL column
+  billDate: string;     // MySQL column
 }

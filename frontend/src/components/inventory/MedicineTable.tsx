@@ -31,14 +31,13 @@ function MedicineTable({
 
   return (
 
-    <div className="bg-white rounded-xl shadow overflow-x-auto">
+    <div className="bg-white dark:bg-gray-800 dark:bg-gray-800  dark:bg-gray-800 rounded-xl shadow overflow-x-auto">
 
 
       <table className="min-w-full">
 
 
-        <thead className="bg-blue-600 text-white">
-
+        <thead className="bg-blue-700 text-white">
           <tr>
 
             <th className="p-3 text-left">Medicine</th>
@@ -81,7 +80,7 @@ function MedicineTable({
 
               <td 
               colSpan={12}
-              className="text-center py-8 text-gray-500"
+              className="text-center py-8 text-gray-500 dark:text-gray-300 dark:text-gray-300"
               >
                 No medicines found.
               </td>
@@ -108,32 +107,32 @@ function MedicineTable({
   }
 >
 
-                <td className="p-3">
+                <td className="p-4 text-center">
                   {medicine.name}
                 </td>
 
 
-                <td className="p-3">
+                <td className="p-4 text-center">
                   {medicine.category}
                 </td>
 
 
-                <td className="p-3">
+                <td className="p-4 text-center">
                   {medicine.company}
                 </td>
 
 
-                <td className="p-3">
+                <td className="p-4 text-center">
                   {medicine.batchNo}
                 </td>
 
 
-                <td className="p-3">
+                <td className="p-4 text-center">
                   ₹{medicine.purchasePrice}
                 </td>
 
 
-                <td className="p-3">
+               <td className="p-4 text-center">
                   ₹{medicine.sellingPrice}
                 </td>
 
@@ -169,27 +168,35 @@ function MedicineTable({
   
 </td>
 
-
-                <td className="p-3">
+<td className="p-4 text-center">
+                
 
                   <StockBadge stock={medicine.stock}/>
 
                 </td>
 
 
-                <td className="p-3">
-                  {medicine.expiry}
-                </td>
+                <td className="p-3 text-center">
+
+  {new Date(medicine.expiry) < new Date() ? (
+    <span className="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+      Expired
+    </span>
+  ) : (
+    medicine.expiry
+  )}
+
+</td>
 
 
-                <td className="p-3">
+                <td className="p-4 text-center">
 
                   <ExpiryBadge expiry={medicine.expiry}/>
 
                 </td>
 
 
-                <td className="p-3">
+                <td className="p-4 text-center">
 
 
                   <div className="flex justify-center gap-2">
@@ -220,7 +227,17 @@ function MedicineTable({
 
                     onClick={() => onDelete(medicine.id)}
 
-                    className="bg-red-600 hover:bg-red-700 text-white p-2 rounded-lg transition"
+                    className="
+bg-red-600
+hover:bg-red-700
+text-white
+px-4
+py-2
+rounded-lg
+shadow
+transition
+duration-300
+"
 
                     title="Delete Medicine"
 
